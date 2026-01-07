@@ -1,0 +1,65 @@
+{
+  "description": "LeRobot dataset mappings for grocery organization (LEGACY/TEMPLATE)",
+  "note": "This file is NOT currently used by the camera organizers. They use CLI arguments instead.",
+  
+  "current_approach": {
+    "method": "CLI arguments passed directly to solo-cli",
+    "example": "solo robo --replay --dataset organize_fennel_seed --episode 0 --fps 30",
+    "no_config_file_needed": true
+  },
+  
+  "field_explanations": {
+    "robot_config": {
+      "description": "Path to robot YAML config (e.g., ~/.cache/calibration/so100.yaml)",
+      "contains": "Robot type, motor ports, camera config",
+      "created_by": "solo robo --motors and --calibrate commands",
+      "needed_for_replay": false,
+      "note": "Use --follower-id CLI arg instead"
+    },
+    "policy": {
+      "description": "Path or HuggingFace repo ID of trained AI policy",
+      "used_for": "Inference mode (NOT replay mode)",
+      "format": "username/model_name or ./local/path",
+      "needed_for_replay": false,
+      "note": "Replay uses recorded actions, not trained policies"
+    },
+    "dataset": {
+      "description": "HuggingFace dataset repo ID",
+      "format": "organize_<item_name>",
+      "created_by": "solo robo --record",
+      "needed_for_replay": true,
+      "note": "Passed via --dataset CLI argument"
+    },
+    "episode": {
+      "description": "Which episode/demonstration to replay",
+      "default": 0,
+      "needed_for_replay": true,
+      "note": "Passed via --episode CLI argument"
+    }
+  },
+  
+  "legacy_item_datasets": {
+    "comment": "This structure is not used by current implementation",
+    "fennel seed": {
+      "dataset": "organize_fennel_seed",
+      "episode": 0
+    },
+    "mustard seed": {
+      "dataset": "organize_mustard_seed",
+      "episode": 0
+    },
+    "ginger ground": {
+      "dataset": "organize_ginger_ground",
+      "episode": 0
+    },
+    "bell pepper": {
+      "dataset": "organize_bell_pepper",
+      "episode": 0
+    },
+    "strawberry": {
+      "dataset": "organize_strawberry",
+      "episode": 0
+    }
+  }
+}
+

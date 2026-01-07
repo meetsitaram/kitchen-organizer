@@ -1,0 +1,19 @@
+# Additional requirements for live camera organizer
+# Install these on top of requirements.txt if you want live camera features
+
+# ⚠️  IMPORTANT: OpenCV Conflict Warning
+# opencv-python and opencv-python-headless CANNOT coexist!
+# Having both installed causes GUI errors.
+#
+# Before installing this file, remove headless version:
+#   uv pip uninstall opencv-python-headless
+#
+# Then install this file:
+#   uv pip install -r requirements-live.txt
+#
+# Verify only one opencv package exists:
+#   uv pip list | grep opencv
+#   Should show ONLY: opencv-python (NOT opencv-python-headless)
+
+opencv-python>=4.8.0
+
